@@ -46,9 +46,9 @@
 
 **Embedding model:** `all-MiniLM-L6-v2` (via HuggingFace sentence-transformers)
 
-**Top-k:** 6
+**Top-k:** 4
 
-**Production tradeoff reflection:** If cost wasn't a constraint for a real app, I would strongly consider using OpenAI's `text-embedding-3-small`. It handles much larger context lengths and understands conversational student slang better than small local models. However, the MiniLM model is free, runs locally on my laptop, and has zero API latency, which is perfect for this project scope. I chose a top-k of 6 instead of 4 so that if a question is broad, the system pulls enough variety to not miss the exact answer.
+**Production tradeoff reflection:** If cost wasn't a constraint for a real app, I would strongly consider using OpenAI's `text-embedding-3-small`. It handles much larger context lengths and understands conversational student slang better than small local models. However, the MiniLM model is free, runs locally on my laptop, and has zero API latency, which is perfect for this project scope. I chose a top-k of 4 so that if a question is broad, the system pulls enough variety to not miss the exact answer.
 
 ---
 
@@ -80,7 +80,7 @@ flowchart TD
     B --> C[Embedding\nall-MiniLM-L6-v2]
     C --> D[(Vector Store\nChromaDB)]
     
-    E[User Query] --> F[Semantic Search\nRetrieve Top-6 Chunks]
+    E[User Query] --> F[Semantic Search\nRetrieve Top-4 Chunks]
     D --> F
     
     F --> G[Prompt Construction\nContext + Query]
